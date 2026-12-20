@@ -1,14 +1,17 @@
 /* ==========================================================================
-   Design Tokens, Base Reset & Architectural Surface
+   Design Tokens, Base Reset & Dual Appearance (Light Technical / macOS Dark)
    Theme: Apple HIG Craft × Tactile Product Engineering
    ========================================================================== */
 
 :root {
+  color-scheme: light;
+
   --bg: #F5F5F7;
   --bg-elevated: #FBFBFD;
   --surface: #FFFFFF;
   --surface-2: #F2F2F7;
   --surface-tint: rgba(15, 23, 42, 0.045);
+  --code-bg: #111318;
 
   --ink: #1D1D1F;
   --ink-secondary: #515154;
@@ -18,10 +21,26 @@
   --border-strong: rgba(15, 23, 42, 0.14);
   --hairline: rgba(15, 23, 42, 0.06);
 
+  --grid-line: rgba(15, 23, 42, 0.03);
+  --control-track: rgba(15, 23, 42, 0.06);
+  --control-track-border: rgba(15, 23, 42, 0.05);
+  --control-hover-border: rgba(15, 23, 42, 0.22);
+  --registration-mark: rgba(15, 23, 42, 0.22);
+  --backdrop-scrim: rgba(15, 23, 42, 0.36);
+
+  --btn-primary-bg: #1D1D1F;
+  --btn-primary-bg-hover: #2C2C2E;
+  --btn-primary-ink: #FFFFFF;
+  --btn-primary-shadow: 0 2px 8px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --btn-primary-shadow-hover: 0 6px 16px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+
   --accent: #0071E3;
   --accent-hover: #005BB5;
   --accent-soft: rgba(0, 113, 227, 0.09);
   --accent-border: rgba(0, 113, 227, 0.28);
+  --hero-glow-1: rgba(0, 113, 227, 0.075);
+  --hero-glow-2: rgba(56, 189, 248, 0.05);
+  --sheen-color: rgba(0, 113, 227, 0.055);
 
   --emerald: #059669;
   --emerald-soft: rgba(5, 150, 105, 0.09);
@@ -34,6 +53,11 @@
   --crimson: #D92D20;
   --crimson-soft: rgba(217, 45, 32, 0.09);
   --crimson-border: rgba(217, 45, 32, 0.28);
+
+  --phone-bezel: #1D1D1F;
+  --svg-node-dark-bg: #1D1D1F;
+  --svg-node-dark-ink: #F5F5F7;
+  --svg-node-accent-ink: #005BB5;
 
   --glass-bg: rgba(245, 245, 247, 0.78);
   --glass-surface: rgba(255, 255, 255, 0.84);
@@ -60,6 +84,74 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
+/* macOS Slate Dark Appearance */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0D0F14;
+  --bg-elevated: #121620;
+  --surface: #171B26;
+  --surface-2: #1F2534;
+  --surface-tint: rgba(255, 255, 255, 0.06);
+  --code-bg: #090B10;
+
+  --ink: #F5F5F7;
+  --ink-secondary: #A8B0C2;
+  --ink-muted: #7C8598;
+
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --hairline: rgba(255, 255, 255, 0.07);
+
+  --grid-line: rgba(255, 255, 255, 0.032);
+  --control-track: rgba(255, 255, 255, 0.08);
+  --control-track-border: rgba(255, 255, 255, 0.08);
+  --control-hover-border: rgba(255, 255, 255, 0.28);
+  --registration-mark: rgba(255, 255, 255, 0.22);
+  --backdrop-scrim: rgba(0, 0, 0, 0.64);
+
+  --btn-primary-bg: #F5F5F7;
+  --btn-primary-bg-hover: #FFFFFF;
+  --btn-primary-ink: #0D0F14;
+  --btn-primary-shadow: 0 2px 10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --btn-primary-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 #FFFFFF;
+
+  --accent: #2997FF;
+  --accent-hover: #52ADFF;
+  --accent-soft: rgba(41, 151, 255, 0.15);
+  --accent-border: rgba(41, 151, 255, 0.36);
+  --hero-glow-1: rgba(41, 151, 255, 0.13);
+  --hero-glow-2: rgba(56, 189, 248, 0.07);
+  --sheen-color: rgba(41, 151, 255, 0.1);
+
+  --emerald: #34D399;
+  --emerald-soft: rgba(52, 211, 153, 0.14);
+  --emerald-border: rgba(52, 211, 153, 0.34);
+
+  --amber: #FBBF24;
+  --amber-soft: rgba(251, 191, 36, 0.14);
+  --amber-border: rgba(251, 191, 36, 0.34);
+
+  --crimson: #F87171;
+  --crimson-soft: rgba(248, 113, 113, 0.14);
+  --crimson-border: rgba(248, 113, 113, 0.34);
+
+  --phone-bezel: #384152;
+  --svg-node-dark-bg: #090B10;
+  --svg-node-dark-ink: #F5F5F7;
+  --svg-node-accent-ink: #60A5FA;
+
+  --glass-bg: rgba(13, 15, 20, 0.8);
+  --glass-surface: rgba(23, 27, 38, 0.84);
+  --glass-strong: rgba(23, 27, 38, 0.95);
+
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.24), 0 0 0 0.5px rgba(255, 255, 255, 0.04);
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.28), 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 16px 40px -6px rgba(0, 0, 0, 0.48), 0 4px 12px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 28px 72px -8px rgba(0, 0, 0, 0.68), 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
 *,
 *::before,
 *::after {
@@ -83,11 +175,12 @@ html {
 body {
   background-color: var(--bg);
   background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 48px 48px;
   line-height: 1.6;
   overflow-x: clip;
+  transition: background-color 0.22s ease, color 0.22s ease;
 }
 
 h1,
@@ -156,8 +249,8 @@ input {
   top: -100px;
   left: 16px;
   z-index: 200;
-  background: var(--ink);
-  color: #FFFFFF;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
   padding: 8px 16px;
   border-radius: var(--radius-pill);
   font-family: var(--font-mono);
@@ -206,11 +299,26 @@ html.js-reveal [data-reveal].is-revealed {
   }
 }
 
-/* Clean Print / PDF Snapshot Stylesheet */
+/* Clean Print / PDF Snapshot Stylesheet (always light for crisp ink) */
 @media print {
+  :root,
+  :root[data-theme="dark"] {
+    color-scheme: light;
+    --bg: #FFFFFF;
+    --bg-elevated: #F8FAFC;
+    --surface: #FFFFFF;
+    --surface-2: #F1F5F9;
+    --ink: #0F172A;
+    --ink-secondary: #475569;
+    --ink-muted: #64748B;
+    --border: #CBD5E1;
+    --hairline: #E2E8F0;
+  }
+
   body {
     background: #FFFFFF;
     background-image: none;
+    color: #0F172A;
   }
 
   .site-header,

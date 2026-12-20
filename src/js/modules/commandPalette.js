@@ -9,7 +9,7 @@ import { PROFILE, CASE_STUDIES_LIST } from '../data/portfolio.js';
 import { copyToClipboard } from './clipboard.js';
 import { trapFocus } from './a11y.js';
 
-export function initCommandPalette({ openCaseStudy, closeDrawer, closeLightbox }) {
+export function initCommandPalette({ openCaseStudy, closeDrawer, closeLightbox, toggleTheme }) {
   const cmdModal = document.getElementById('cmdModal');
   const cmdDialog = cmdModal?.querySelector('.cmd-modal');
   const openCmdBtn = document.getElementById('openCmd');
@@ -143,6 +143,11 @@ export function initCommandPalette({ openCaseStudy, closeDrawer, closeLightbox }
     }
 
     toggleCmd(false);
+
+    if (item.dataset.action === 'toggle-theme') {
+      toggleTheme?.();
+      return;
+    }
 
     if (item.dataset.action === 'copy-email') {
       copyToClipboard(PROFILE.email, `Copied ${PROFILE.email}`);

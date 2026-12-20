@@ -14,13 +14,12 @@ description: Design system, architectural rules, and copywriting guidelines for 
   - Replace adjectives with concrete ownership verbs: *Owned end-to-end, Architected, Integrated native SDKs, Shipped to App Store & Google Play*.
 
 ## 2. Visual System ("Apple HIG Craft × Tactile Product Engineering")
-- **Color Palette (Light Technical Mode with macOS Surface Vibrancy):**
-  - Canvas Background: `#F5F5F7` with ultra-subtle `48px` architectural grid lines (`rgba(15, 23, 42, 0.03)`).
-  - Elevated Surface / Cards: `#FFFFFF` with hairline borders (`rgba(15, 23, 42, 0.08)`), layered soft shadows, and top specular highlight.
+- **Dual Appearance (Light Technical Default + macOS Slate Dark Mode):**
+  - **Light Mode (Default):** Canvas `#F5F5F7` (`48px` grid `rgba(15, 23, 42, 0.03)`), Elevated Surface `#FFFFFF`, Primary Ink `#1D1D1F`, Secondary `#515154`, Accent `#0071E3`.
+  - **Dark Mode (`[data-theme="dark"]`):** macOS Slate Canvas `#0D0F14` (`48px` grid `rgba(255, 255, 255, 0.032)`), Elevated Surface `#171B26`, Primary Ink `#F5F5F7`, Secondary `#A8B0C2`, Accent `#2997FF` (no neon purple gradients).
+  - Persisted via `localStorage` (`portfolio-theme`) with zero-FOUC `<head>` bootstrap, Header toggle, and Command Palette action.
   - Translucent Chrome (Header, Spotlight Palette, Floating Inspector Drawer): `backdrop-filter: saturate(180%) blur(20px)`.
-  - Primary Ink: `#1D1D1F` | Secondary Text: `#515154` | Muted Labels: `#6E6E73`.
-  - Single Accent Color: `#0071E3` (Apple Vibrant Blue) for interactive triggers and technical highlights.
-  - Semantic Status: Emerald `#059669` (live/verified), Amber `#C26B00` (pending/TX), Crimson `#D92D20` (error/drop).
+  - Semantic Status: Emerald (`#059669` / `#34D399`), Amber (`#C26B00` / `#FBBF24`), Crimson (`#D92D20` / `#F87171`).
 - **Typography:**
   - UI & Headings: `Inter` + Apple SF Pro fallback (`letter-spacing: -0.03em` to `-0.04em` on headings, `text-wrap: balance`).
   - Telemetry, Tags, Logs & Keyboard Shortcuts: `JetBrains Mono` (`10.5px`–`13px`).

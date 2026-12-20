@@ -35,7 +35,8 @@ Product-minded Frontend Engineer portfolio built in **Light Technical Mode** (*T
             ├── sandboxes.js    # Kindie sync, Kodo BLE & BAMI checkout labs
             ├── caseStudies.js  # Data-driven cards, filtering, drawer & lightbox
             ├── commandPalette.js # Keyboard-first Ctrl/Cmd+K navigation
-            └── clipboard.js    # Clipboard helper & toast feedback
+            ├── clipboard.js    # Clipboard helper & toast feedback
+            └── theme.js        # Dual Light / macOS Slate Dark controller
 ```
 
 ## Local Preview

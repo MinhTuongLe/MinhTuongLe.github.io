@@ -8,6 +8,7 @@ import { initNavigation } from './modules/navigation.js';
 import { initSandboxes } from './modules/sandboxes.js';
 import { initCaseStudies } from './modules/caseStudies.js';
 import { initCommandPalette } from './modules/commandPalette.js';
+import { initTheme } from './modules/theme.js';
 
 const TELEMETRY_JSON = JSON.stringify(
   {
@@ -118,10 +119,11 @@ function initScrollReveal() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  const themeApi = initTheme();
   initNavigation();
   initSandboxes();
   const caseApi = initCaseStudies();
-  initCommandPalette(caseApi);
+  initCommandPalette({ ...caseApi, toggleTheme: themeApi.toggleTheme });
   initEmailTriggers();
   initTelemetrySwitch();
   initSurfaceSheen();

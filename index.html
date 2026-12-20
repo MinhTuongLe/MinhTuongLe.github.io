@@ -6,6 +6,17 @@
   <title>Tuong Le — Product-Minded Frontend Engineer</title>
   <meta name="description" content="Le Minh Tuong — Frontend Engineer building production React.js, TypeScript, and React Native web & mobile applications, payment SDKs, and BLE IoT systems." />
   <meta name="theme-color" content="#F5F5F7" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute('content', '#0D0F14');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="canonical" href="https://minhtuongle.github.io/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://minhtuongle.github.io/" />
@@ -87,6 +98,23 @@
         </div>
 
         <div class="nav-actions">
+          <button
+            id="themeToggle"
+            class="theme-toggle"
+            type="button"
+            aria-label="Switch to Dark Mode"
+            aria-pressed="false"
+            title="Switch to Dark Mode"
+          >
+            <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </button>
+
           <button id="openCmd" class="cmd-trigger" type="button" title="Open Command Palette (Ctrl+K / Cmd+K)">
             <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="11" cy="11" r="7" />
@@ -694,6 +722,7 @@
         <div id="cmdCasesSlot"></div>
 
         <div class="cmd-group-label" data-group="actions">Actions &amp; Links</div>
+        <button type="button" class="cmd-item" data-group="actions" data-action="toggle-theme" data-keywords="dark light theme appearance mode"><span>Toggle Appearance (Light / Dark)</span><span class="kbd">THEME</span></button>
         <button type="button" class="cmd-item" data-group="actions" data-action="copy-email" data-keywords="contact mail gmail"><span>Copy Email (<span data-profile-email></span>)</span><span class="kbd">COPY</span></button>
         <a href="./assets/docs/Le-Minh-Tuong-Frontend-CV.pdf" target="_blank" rel="noopener noreferrer" class="cmd-item" data-group="actions" data-keywords="cv resume pdf"><span>Open Resume / CV (PDF)</span><span class="kbd">PDF</span></a>
         <a href="https://lexi-note.vercel.app" target="_blank" rel="noopener noreferrer" class="cmd-item" data-group="actions" data-keywords="demo live app"><span>Open LexiNote Live Demo</span><span class="kbd">↗</span></a>
