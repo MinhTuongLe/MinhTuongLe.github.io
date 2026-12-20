@@ -6,6 +6,8 @@
 
 export function initNavigation() {
   const progressBar = document.getElementById('scrollProgress');
+  const primaryNav = document.getElementById('primaryNavLinks');
+  const navThumb = primaryNav?.querySelector('.nav-thumb');
   const navLinks = document.querySelectorAll('.nav-links a, .mobile-nav-links a');
   const sections = Array.from(document.querySelectorAll('main section[id]'));
   const firstSection = sections[0];
@@ -20,14 +22,55 @@ export function initNavigation() {
     cmdKbd.textContent = isMac ? '⌘K' : 'Ctrl K';
   }
 
+  const syncNavThumb = () => {
+    if (!primaryNav || !navThumb) return;
+    const activeLink = primaryNav.querySelector('a.active');
+    if (!activeLink || primaryNav.offsetParent === null) {
+      primaryNav.classList.remove('has-thumb');
+      return;
+    }
+    const offsetLeft = activeLink.offsetLeft - 3;
+    navThumb.style.width = `${activeLink.offsetWidth}px`;
+    navThumb.style.transform = `translateX(${offsetLeft}px)`;
+    primaryNav.classList.add('has-thumb');
+  };
+
   const setActiveLink = (id) => {
     navLinks.forEach((link) => {
       const isMatch = Boolean(id) && link.getAttribute('href') === `#${id}`;
       link.classList.toggle('active', isMatch);
     });
+    syncNavThumb();
   };
 
-  // Reading progress hairline + clear active link when scrolled back to Hero
+  window.addEventListener('resize', syncNavThumb);
+  document.fonts?.ready?.then(syncNavThumb);
+
+  const resolveActiveSection = () => {
+    if (sections.length === 0) return null;
+    const scrollTop = window.scrollY;
+    const probeY = scrollTop + Math.min(200, Math.round(window.innerHeight * 0.28));
+
+    if (firstSection && probeY < firstSection.offsetTop) {
+      return null;
+    }
+
+    if (scrollTop + window.innerHeight >= document.documentElement.scrollHeight - 4) {
+      return sections[sections.length - 1].id;
+    }
+
+    let currentId = firstSection.id;
+    for (const sec of sections) {
+      if (probeY >= sec.offsetTop) {
+        currentId = sec.id;
+      }
+    }
+    return currentId;
+  };
+
+  let lastActiveId = undefined;
+
+  // Reading progress hairline + deterministic scroll-spy
   const handleScroll = () => {
     const scrollTop = window.scrollY;
     if (progressBar) {
@@ -40,8 +83,10 @@ export function initNavigation() {
       scrollTopBtn.classList.toggle('is-visible', scrollTop > 520);
     }
 
-    if (firstSection && scrollTop + 160 < firstSection.offsetTop) {
-      setActiveLink(null);
+    const nextActiveId = resolveActiveSection();
+    if (nextActiveId !== lastActiveId) {
+      lastActiveId = nextActiveId;
+      setActiveLink(nextActiveId);
     }
   };
 
@@ -53,30 +98,6 @@ export function initNavigation() {
 
   window.addEventListener('scroll', handleScroll, { passive: true });
   handleScroll();
-
-  // Scroll-spy for section nav links
-  if (sections.length > 0 && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (firstSection && window.scrollY + 160 < firstSection.offsetTop) {
-          setActiveLink(null);
-          return;
-        }
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length > 0) {
-          setActiveLink(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: '-25% 0px -55% 0px',
-        threshold: [0.1, 0.35, 0.6],
-      }
-    );
-
-    sections.forEach((sec) => observer.observe(sec));
-  }
 
   // Mobile navigation toggle
   if (mobileToggle && mobilePanel) {
@@ -95,7 +116,7 @@ export function initNavigation() {
     });
 
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 860) setMobileOpen(false);
+      if (window.innerWidth > 880) setMobileOpen(false);
     });
 
     document.addEventListener('keydown', (e) => {

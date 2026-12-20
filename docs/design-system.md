@@ -13,17 +13,18 @@ description: Design system, architectural rules, and copywriting guidelines for 
   - NO buzzword fluff ("passionate", "pixel-perfect", "crafting seamless experiences").
   - Replace adjectives with concrete ownership verbs: *Owned end-to-end, Architected, Integrated native SDKs, Shipped to App Store & Google Play*.
 
-## 2. Visual System ("Tactile Product Engineering")
-- **Color Palette (Light Technical Mode):**
-  - Background: `#F8FAFC` with subtle `48px` architectural grid lines (`rgba(226, 232, 240, 0.55)`).
-  - Surface / Cards: `#FFFFFF` with crisp `1px solid #E2E8F0` borders.
-  - Primary Ink: `#0F172A` | Secondary Text: `#475569` | Muted Labels: `#64748B`.
-  - Single Accent Color: `#2563EB` (Cobalt Blue) for interactive triggers and technical highlights.
-  - Semantic Status: Emerald `#059669` (live/verified), Amber `#D97706` (pending/TX).
+## 2. Visual System ("Apple HIG Craft × Tactile Product Engineering")
+- **Color Palette (Light Technical Mode with macOS Surface Vibrancy):**
+  - Canvas Background: `#F5F5F7` with ultra-subtle `48px` architectural grid lines (`rgba(15, 23, 42, 0.03)`).
+  - Elevated Surface / Cards: `#FFFFFF` with hairline borders (`rgba(15, 23, 42, 0.08)`), layered soft shadows, and top specular highlight.
+  - Translucent Chrome (Header, Spotlight Palette, Floating Inspector Drawer): `backdrop-filter: saturate(180%) blur(20px)`.
+  - Primary Ink: `#1D1D1F` | Secondary Text: `#515154` | Muted Labels: `#6E6E73`.
+  - Single Accent Color: `#0071E3` (Apple Vibrant Blue) for interactive triggers and technical highlights.
+  - Semantic Status: Emerald `#059669` (live/verified), Amber `#C26B00` (pending/TX), Crimson `#D92D20` (error/drop).
 - **Typography:**
-  - UI & Headings: `Inter` (`letter-spacing: -0.025em` to `-0.035em` on headings).
-  - Telemetry, Tags, Logs & Keyboard Shortcuts: `JetBrains Mono` (`11px`–`13px`).
-- **Geometry:** Crisp border-radius (`6px` for buttons/inputs, `10px`–`14px` for containers).
+  - UI & Headings: `Inter` + Apple SF Pro fallback (`letter-spacing: -0.03em` to `-0.04em` on headings, `text-wrap: balance`).
+  - Telemetry, Tags, Logs & Keyboard Shortcuts: `JetBrains Mono` (`10.5px`–`13px`).
+- **Geometry & Motion:** Concentric border-radius hierarchy (`8px` controls → `10px` buttons → `16px–18px` cards → `20px–22px` floating sheets/hero), Apple deceleration/spring curves, and segmented controls.
 
 ## 3. Architectural Components & UX Standards
 1. **Hero + Telemetry Card:** Pair value proposition with a structured JSON/key-value profile telemetry panel (`EXPERIENCE`, `CORE STACK`, `PRODUCTION APPS`, `DOMAIN DEPTH`, `ENGLISH PROFICIENCY`).

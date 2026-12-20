@@ -24,43 +24,43 @@ export function buildArchitectureDiagram(type, suffix = '') {
       <svg class="arch-diagram-svg" viewBox="0 0 520 96" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Reception Counter emits to Socket.IO Hub which broadcasts to Lobby Display and Audio Calling, alongside Yersin Portal RBAC">
         <defs>
           <marker id="${bId}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB" />
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0071E3" />
           </marker>
           <marker id="${sId}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B" />
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#6E6E73" />
           </marker>
         </defs>
-        <rect x="2" y="6" width="136" height="36" rx="6" fill="#FFFFFF" stroke="#CBD5E1" />
-        <text x="70" y="21" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">CLINIC COUNTER</text>
-        <text x="70" y="34" text-anchor="middle" fill="#64748B" font-family="Inter, sans-serif" font-size="9">Call / Skip / Config</text>
+        <rect x="2" y="6" width="136" height="36" rx="8" fill="#FFFFFF" stroke="#D2D2D7" />
+        <text x="70" y="21" text-anchor="middle" fill="#1D1D1F" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">CLINIC COUNTER</text>
+        <text x="70" y="34" text-anchor="middle" fill="#6E6E73" font-family="Inter, sans-serif" font-size="9">Call / Skip / Config</text>
 
-        <line x1="138" y1="24" x2="188" y2="24" stroke="#2563EB" stroke-width="1.5" marker-end="url(#${bId})" />
-        <text x="163" y="18" text-anchor="middle" fill="#2563EB" font-family="JetBrains Mono, monospace" font-size="8.5">emit</text>
+        <line class="arch-flow-line" x1="138" y1="24" x2="188" y2="24" stroke="#0071E3" stroke-width="1.5" marker-end="url(#${bId})" />
+        <text x="163" y="18" text-anchor="middle" fill="#0071E3" font-family="JetBrains Mono, monospace" font-size="8.5">emit</text>
 
-        <rect x="192" y="6" width="136" height="36" rx="6" fill="#EFF6FF" stroke="#BFDBFE" />
-        <text x="260" y="21" text-anchor="middle" fill="#1D4ED8" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">SOCKET.IO HUB</text>
-        <text x="260" y="34" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="9">Queue State Sync</text>
+        <rect x="192" y="6" width="136" height="36" rx="8" fill="#EBF5FF" stroke="#B8DCFF" />
+        <text x="260" y="21" text-anchor="middle" fill="#005BB5" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">SOCKET.IO HUB</text>
+        <text x="260" y="34" text-anchor="middle" fill="#515154" font-family="Inter, sans-serif" font-size="9">Queue State Sync</text>
 
-        <line x1="328" y1="24" x2="378" y2="24" stroke="#2563EB" stroke-width="1.5" marker-end="url(#${bId})" />
-        <text x="353" y="18" text-anchor="middle" fill="#2563EB" font-family="JetBrains Mono, monospace" font-size="8.5">push</text>
+        <line class="arch-flow-line" x1="328" y1="24" x2="378" y2="24" stroke="#0071E3" stroke-width="1.5" marker-end="url(#${bId})" />
+        <text x="353" y="18" text-anchor="middle" fill="#0071E3" font-family="JetBrains Mono, monospace" font-size="8.5">push</text>
 
-        <rect x="382" y="6" width="136" height="36" rx="6" fill="#0F172A" stroke="#0F172A" />
-        <text x="450" y="21" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">LOBBY + AUDIO</text>
+        <rect x="382" y="6" width="136" height="36" rx="8" fill="#1D1D1F" stroke="#1D1D1F" />
+        <text x="450" y="21" text-anchor="middle" fill="#F5F5F7" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">LOBBY + AUDIO</text>
         <text x="450" y="34" text-anchor="middle" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="9">Ticket A-042</text>
 
-        <rect x="2" y="56" width="176" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1" />
-        <text x="90" y="71" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">YERSIN PORTAL (TS)</text>
-        <text x="90" y="83" text-anchor="middle" fill="#64748B" font-family="Inter, sans-serif" font-size="9">Role-Based Views</text>
+        <rect x="2" y="56" width="176" height="34" rx="8" fill="#FFFFFF" stroke="#D2D2D7" />
+        <text x="90" y="71" text-anchor="middle" fill="#1D1D1F" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">YERSIN PORTAL (TS)</text>
+        <text x="90" y="83" text-anchor="middle" fill="#6E6E73" font-family="Inter, sans-serif" font-size="9">Role-Based Views</text>
 
-        <line x1="178" y1="73" x2="226" y2="73" stroke="#64748B" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#${sId})" />
+        <line class="arch-flow-line" x1="178" y1="73" x2="226" y2="73" stroke="#6E6E73" stroke-width="1.3" marker-end="url(#${sId})" />
 
-        <rect x="230" y="56" width="136" height="34" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
-        <text x="298" y="77" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="9.5">Admin Records</text>
+        <rect x="230" y="56" width="136" height="34" rx="8" fill="#FFFFFF" stroke="#E5E5EA" />
+        <text x="298" y="77" text-anchor="middle" fill="#515154" font-family="JetBrains Mono, monospace" font-size="9.5">Admin Records</text>
 
-        <rect x="382" y="56" width="136" height="34" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
-        <text x="450" y="77" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="9.5">Patient Profile</text>
+        <rect x="382" y="56" width="136" height="34" rx="8" fill="#FFFFFF" stroke="#E5E5EA" />
+        <text x="450" y="77" text-anchor="middle" fill="#515154" font-family="JetBrains Mono, monospace" font-size="9.5">Patient Profile</text>
 
-        <line x1="366" y1="73" x2="378" y2="73" stroke="#CBD5E1" stroke-width="1.3" />
+        <line x1="366" y1="73" x2="378" y2="73" stroke="#D2D2D7" stroke-width="1.3" />
       </svg>
     `;
   }
@@ -75,35 +75,35 @@ export function buildArchitectureDiagram(type, suffix = '') {
       <svg class="arch-diagram-svg" viewBox="0 0 520 96" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Next.js Search UI dispatches to Redux Toolkit State which syncs with Partner REST API">
         <defs>
           <marker id="${bId}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB" />
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0071E3" />
           </marker>
         </defs>
-        <rect x="2" y="6" width="140" height="36" rx="6" fill="#FFFFFF" stroke="#CBD5E1" />
-        <text x="72" y="21" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">NEXT.JS CLIENT</text>
-        <text x="72" y="34" text-anchor="middle" fill="#64748B" font-family="Inter, sans-serif" font-size="9">Filters &amp; Booking UI</text>
+        <rect x="2" y="6" width="140" height="36" rx="8" fill="#FFFFFF" stroke="#D2D2D7" />
+        <text x="72" y="21" text-anchor="middle" fill="#1D1D1F" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">NEXT.JS CLIENT</text>
+        <text x="72" y="34" text-anchor="middle" fill="#6E6E73" font-family="Inter, sans-serif" font-size="9">Filters &amp; Booking UI</text>
 
-        <line x1="142" y1="24" x2="188" y2="24" stroke="#2563EB" stroke-width="1.5" marker-end="url(#${bId})" />
-        <text x="165" y="18" text-anchor="middle" fill="#2563EB" font-family="JetBrains Mono, monospace" font-size="8.5">state</text>
+        <line class="arch-flow-line" x1="142" y1="24" x2="188" y2="24" stroke="#0071E3" stroke-width="1.5" marker-end="url(#${bId})" />
+        <text x="165" y="18" text-anchor="middle" fill="#0071E3" font-family="JetBrains Mono, monospace" font-size="8.5">state</text>
 
-        <rect x="192" y="6" width="136" height="36" rx="6" fill="#EFF6FF" stroke="#BFDBFE" />
-        <text x="260" y="21" text-anchor="middle" fill="#1D4ED8" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">REDUX TOOLKIT</text>
-        <text x="260" y="34" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="9">Search / Auth Slices</text>
+        <rect x="192" y="6" width="136" height="36" rx="8" fill="#EBF5FF" stroke="#B8DCFF" />
+        <text x="260" y="21" text-anchor="middle" fill="#005BB5" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">REDUX TOOLKIT</text>
+        <text x="260" y="34" text-anchor="middle" fill="#515154" font-family="Inter, sans-serif" font-size="9">Search / Auth Slices</text>
 
-        <line x1="328" y1="24" x2="374" y2="24" stroke="#2563EB" stroke-width="1.5" marker-end="url(#${bId})" />
-        <text x="351" y="18" text-anchor="middle" fill="#2563EB" font-family="JetBrains Mono, monospace" font-size="8.5">REST</text>
+        <line class="arch-flow-line" x1="328" y1="24" x2="374" y2="24" stroke="#0071E3" stroke-width="1.5" marker-end="url(#${bId})" />
+        <text x="351" y="18" text-anchor="middle" fill="#0071E3" font-family="JetBrains Mono, monospace" font-size="8.5">REST</text>
 
-        <rect x="378" y="6" width="140" height="36" rx="6" fill="#0F172A" stroke="#0F172A" />
-        <text x="448" y="21" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">PARTNER API</text>
+        <rect x="378" y="6" width="140" height="36" rx="8" fill="#1D1D1F" stroke="#1D1D1F" />
+        <text x="448" y="21" text-anchor="middle" fill="#F5F5F7" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">PARTNER API</text>
         <text x="448" y="34" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="9">Listings &amp; Reservations</text>
 
-        <rect x="2" y="56" width="164" height="34" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
-        <text x="84" y="77" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="9.5">Multi-Criteria Search</text>
+        <rect x="2" y="56" width="164" height="34" rx="8" fill="#FFFFFF" stroke="#E5E5EA" />
+        <text x="84" y="77" text-anchor="middle" fill="#515154" font-family="JetBrains Mono, monospace" font-size="9.5">Multi-Criteria Search</text>
 
-        <rect x="178" y="56" width="164" height="34" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
-        <text x="260" y="77" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="9.5">Booking Management</text>
+        <rect x="178" y="56" width="164" height="34" rx="8" fill="#FFFFFF" stroke="#E5E5EA" />
+        <text x="260" y="77" text-anchor="middle" fill="#515154" font-family="JetBrains Mono, monospace" font-size="9.5">Booking Management</text>
 
-        <rect x="354" y="56" width="164" height="34" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
-        <text x="436" y="77" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="9.5">Auth &amp; Protected Routes</text>
+        <rect x="354" y="56" width="164" height="34" rx="8" fill="#FFFFFF" stroke="#E5E5EA" />
+        <text x="436" y="77" text-anchor="middle" fill="#515154" font-family="JetBrains Mono, monospace" font-size="9.5">Auth &amp; Protected Routes</text>
       </svg>
     `;
   }

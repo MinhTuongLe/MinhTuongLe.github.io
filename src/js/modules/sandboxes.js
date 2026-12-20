@@ -13,18 +13,37 @@ function initKindieSandbox() {
   const kpiQueue = document.getElementById('kpiQueue');
   const phonePush = document.getElementById('phonePush');
   const phoneMsg = document.getElementById('phoneMsg');
+  const syncPill = document.getElementById('kindieSyncPill');
+  const syncText = document.getElementById('kindieSyncText');
 
   if (studentBtns.length === 0 || !kpiPresent || !kpiPicked || !kpiQueue) return;
 
   const BASE_PRESENT = 15;
   const PICKUP_QUEUE_TOTAL = studentBtns.length;
   const pickedSet = new Set();
+  let syncPulseTimer = null;
 
   const flashKpis = () => {
     document.querySelectorAll('#kindieKpis .mini-kpi').forEach((el) => {
       el.classList.add('kpi-flash');
       setTimeout(() => el.classList.remove('kpi-flash'), 320);
     });
+  };
+
+  const pulseSyncStatus = (synced) => {
+    if (!syncPill || !syncText) return;
+    if (syncPulseTimer) clearTimeout(syncPulseTimer);
+    if (!synced) {
+      syncPill.classList.remove('is-synced');
+      syncText.textContent = 'READY';
+      return;
+    }
+    const latencyMs = 28 + Math.floor(Math.random() * 18);
+    syncPill.classList.add('is-synced');
+    syncText.textContent = `SYNC ${latencyMs}ms`;
+    syncPulseTimer = setTimeout(() => {
+      syncText.textContent = 'LIVE SYNC';
+    }, 1500);
   };
 
   const renderState = (lastAction = null) => {
@@ -54,12 +73,15 @@ function initKindieSandbox() {
       if (lastAction.type === 'pickup') {
         phonePush.classList.add('verified');
         phoneMsg.innerHTML = `<span class="text-success">Synced (${time}):</span> Parent push dispatched — ${lastAction.name} checked out safely.`;
+        pulseSyncStatus(true);
       } else if (lastAction.type === 'revert' && pickedCount > 0) {
         phonePush.classList.add('verified');
         phoneMsg.textContent = `Reverted ${lastAction.name} to In Class (${time}). ${pickedCount}/${PICKUP_QUEUE_TOTAL} pickup check-outs active.`;
+        pulseSyncStatus(true);
       } else {
         phonePush.classList.remove('verified');
         phoneMsg.textContent = 'Select any student on the Teacher App to dispatch real-time sync.';
+        pulseSyncStatus(false);
       }
     }
   };
@@ -100,8 +122,15 @@ function initKodoSandbox() {
   const intensityBtns = document.querySelectorAll('[data-ble-intensity]');
   const oilLabel = document.getElementById('bleOilLabel');
   const oilFill = document.getElementById('bleOilFill');
+  const bleRssi = document.getElementById('bleRssi');
+  const bleRssiText = document.getElementById('bleRssiText');
 
   if (!bleScan || !bleAuth || !bleSend || !bleReset || !bleLog) return;
+
+  const setBleSignal = (state, label) => {
+    if (bleRssi) bleRssi.dataset.state = state;
+    if (bleRssiText) bleRssiText.textContent = label;
+  };
 
   const PRESETS = {
     LOW: { workSec: 5, pauseSec: 140, drain: 1 },
@@ -153,8 +182,10 @@ function initKodoSandbox() {
 
   bleScan.addEventListener('click', () => {
     bleScan.disabled = true;
+    setBleSignal('scanning', 'SCANNING');
     logBle('SCAN', 't-blue', 'Scanning BLE peripherals (16s timeout)...');
     scheduleBle(() => {
+      setBleSignal('connected', '-52 dBm');
       logBle('FOUND', 't-green', 'Kodo RadarX (SA_KDAir 2.up) • RSSI -52dBm. GATT resolved.');
       bleAuth.disabled = false;
     }, 450);
@@ -164,6 +195,7 @@ function initKodoSandbox() {
     bleAuth.disabled = true;
     logBle('AUTH', 't-blue', 'Verifying 4-digit PIN handshake over GATT characteristic...');
     scheduleBle(() => {
+      setBleSignal('connected', '-50 dBm');
       logBle('ACK', 't-green', 'PIN verified. Diffuser switched to App Mode.');
       bleSend.disabled = false;
       if (bleDrop) bleDrop.disabled = false;
@@ -188,11 +220,14 @@ function initKodoSandbox() {
     bleDrop.addEventListener('click', () => {
       bleDrop.disabled = true;
       bleSend.disabled = true;
+      setBleSignal('dropped', 'LOST');
       logBle('WARN', 't-red', 'Peripheral link dropped (GATT 133). Triggering auto-reconnect...');
       scheduleBle(() => {
+        setBleSignal('scanning', 'RECOVER');
         logBle('RECOVER', 't-blue', 'Re-bonding Kodo RadarX via cached peripheral UUID...');
       }, 360);
       scheduleBle(() => {
+        setBleSignal('connected', '-53 dBm');
         logBle('ACK', 't-green', 'GATT session restored. App Mode active.');
         bleSend.disabled = false;
         bleDrop.disabled = false;
@@ -208,6 +243,7 @@ function initKodoSandbox() {
     if (bleDrop) bleDrop.disabled = true;
     oilMl = 165;
     updateOilUi();
+    setBleSignal('idle', 'IDLE');
     bleLog.innerHTML = '<div><span class="t-dim">[INIT]</span> BLE Central Manager ready. Waiting to scan...</div>';
   });
 

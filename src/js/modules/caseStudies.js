@@ -82,6 +82,8 @@ function getCaseIdFromHash() {
 }
 
 export function initCaseStudies() {
+  const filterBar = document.getElementById('projectFilters');
+  const filterThumb = filterBar?.querySelector('.segmented-thumb');
   const filterBtns = document.querySelectorAll('.filter-btn');
   const featuredGrid = document.getElementById('projectsContainer');
   const archTier = document.getElementById('archSystemsTier');
@@ -98,6 +100,7 @@ export function initCaseStudies() {
   const drawerBackdrop = document.getElementById('caseDrawer');
   const drawerPanel = drawerBackdrop?.querySelector('.drawer-panel');
   const drawerBody = drawerBackdrop?.querySelector('.drawer-body');
+  const drawerProgress = document.getElementById('drawerProgress');
   const drawerEyebrow = document.getElementById('drawerEyebrow');
   const drawerTitle = document.getElementById('drawerTitle');
   const drawerSubtitle = document.getElementById('drawerSubtitle');
@@ -306,11 +309,21 @@ export function initCaseStudies() {
     drawerBackdrop.classList.add('open');
     drawerBackdrop.setAttribute('aria-hidden', 'false');
     if (drawerBody) drawerBody.scrollTop = 0;
+    if (drawerProgress) drawerProgress.style.width = '0%';
     syncBodyLock();
     if (!wasOpen) {
       drawerClose?.focus();
     }
   };
+
+  const updateDrawerProgress = () => {
+    if (!drawerBody || !drawerProgress) return;
+    const maxScroll = drawerBody.scrollHeight - drawerBody.clientHeight;
+    const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (drawerBody.scrollTop / maxScroll) * 100)) : 0;
+    drawerProgress.style.width = `${pct.toFixed(1)}%`;
+  };
+
+  drawerBody?.addEventListener('scroll', updateDrawerProgress, { passive: true });
 
   const navigateCase = (delta) => {
     if (!activeCaseId) return;
@@ -318,6 +331,12 @@ export function initCaseStudies() {
     if (idx < 0) return;
     const nextIdx = (idx + delta + CASE_STUDIES_LIST.length) % CASE_STUDIES_LIST.length;
     openCaseStudy(CASE_STUDIES_LIST[nextIdx].id, null, { historyMode: 'replace' });
+    if (drawerBody) {
+      const cls = delta >= 0 ? 'is-switching-next' : 'is-switching-prev';
+      drawerBody.classList.remove('is-switching-next', 'is-switching-prev');
+      void drawerBody.offsetWidth;
+      drawerBody.classList.add(cls);
+    }
   };
 
   // Bind all case study triggers (both Section 01 Lab headers and Section 02 Cards)
@@ -339,6 +358,74 @@ export function initCaseStudies() {
     if (e.target === drawerBackdrop) closeDrawer();
   });
 
+  // Mobile Swipe-Right to Dismiss Drawer
+  if (drawerPanel) {
+    let startX = 0;
+    let startY = 0;
+    let deltaX = 0;
+    let isSwiping = false;
+    let startTime = 0;
+
+    const resetSwipe = () => {
+      drawerPanel.style.transition = '';
+      drawerPanel.style.transform = '';
+      if (drawerBackdrop) drawerBackdrop.style.opacity = '';
+      isSwiping = false;
+      deltaX = 0;
+    };
+
+    drawerPanel.addEventListener(
+      'touchstart',
+      (e) => {
+        if (e.touches.length !== 1 || !drawerBackdrop?.classList.contains('open')) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        startTime = Date.now();
+        deltaX = 0;
+        isSwiping = false;
+      },
+      { passive: true }
+    );
+
+    drawerPanel.addEventListener(
+      'touchmove',
+      (e) => {
+        if (e.touches.length !== 1 || !drawerBackdrop?.classList.contains('open')) return;
+        const dx = e.touches[0].clientX - startX;
+        const dy = e.touches[0].clientY - startY;
+
+        if (!isSwiping) {
+          if (dx > 14 && dx > Math.abs(dy) * 1.3) {
+            isSwiping = true;
+            drawerPanel.style.transition = 'none';
+          } else {
+            return;
+          }
+        }
+
+        deltaX = Math.max(0, dx);
+        drawerPanel.style.transform = `translateX(${deltaX}px)`;
+        if (drawerBackdrop) {
+          const ratio = Math.min(1, deltaX / Math.max(240, drawerPanel.offsetWidth));
+          drawerBackdrop.style.opacity = String(Math.max(0.25, 1 - ratio * 0.7));
+        }
+      },
+      { passive: true }
+    );
+
+    const finishSwipe = () => {
+      if (!isSwiping) return;
+      const elapsed = Math.max(1, Date.now() - startTime);
+      const velocity = deltaX / elapsed;
+      const shouldClose = deltaX > 96 || (deltaX > 48 && velocity > 0.45);
+      resetSwipe();
+      if (shouldClose) closeDrawer();
+    };
+
+    drawerPanel.addEventListener('touchend', finishSwipe, { passive: true });
+    drawerPanel.addEventListener('touchcancel', resetSwipe, { passive: true });
+  }
+
   // URL Deep-Linking on load, popstate & hashchange
   const syncDrawerFromUrl = () => {
     const hashCaseId = getCaseIdFromHash();
@@ -355,40 +442,72 @@ export function initCaseStudies() {
   window.addEventListener('popstate', syncDrawerFromUrl);
   window.addEventListener('hashchange', syncDrawerFromUrl);
 
-  // --- Tier-aware Domain Filter ---
+  // --- Apple Segmented Control Sliding Thumb & Tier-aware Domain Filter ---
+  const syncFilterThumb = () => {
+    if (!filterBar || !filterThumb) return;
+    const activeBtn = filterBar.querySelector('.filter-btn.active');
+    if (!activeBtn) return;
+
+    // Only show sliding thumb when all buttons sit cleanly on a single row
+    const btnTops = new Set(Array.from(filterBtns).map((b) => b.offsetTop));
+    if (btnTops.size > 1) {
+      filterBar.classList.remove('has-thumb');
+      return;
+    }
+
+    const offsetLeft = activeBtn.offsetLeft - 4;
+    filterThumb.style.width = `${activeBtn.offsetWidth}px`;
+    filterThumb.style.transform = `translateX(${offsetLeft}px)`;
+    filterBar.classList.add('has-thumb');
+  };
+
+  syncFilterThumb();
+  window.addEventListener('resize', syncFilterThumb);
+  document.fonts?.ready?.then(syncFilterThumb);
+
+  const applyDomainFilter = (btn) => {
+    filterBtns.forEach((b) => {
+      b.classList.remove('active');
+      b.setAttribute('aria-pressed', 'false');
+    });
+    btn.classList.add('active');
+    btn.setAttribute('aria-pressed', 'true');
+    syncFilterThumb();
+
+    const filter = btn.dataset.filter;
+    const updateGrid = (gridEl) => {
+      if (!gridEl) return 0;
+      let visibleCount = 0;
+      gridEl.querySelectorAll('.project-card').forEach((card) => {
+        const match = filter === 'all' || card.dataset.category.split(' ').includes(filter);
+        card.style.display = match ? 'flex' : 'none';
+        if (match) {
+          card.classList.remove('is-entering');
+          void card.offsetWidth;
+          card.classList.add('is-entering');
+          visibleCount++;
+        }
+      });
+      return visibleCount;
+    };
+
+    const featuredCount = updateGrid(featuredGrid);
+    const archCount = updateGrid(archGrid);
+
+    if (featuredGrid) featuredGrid.style.display = featuredCount > 0 ? 'grid' : 'none';
+    if (archTier) {
+      archTier.style.display = archCount > 0 ? 'block' : 'none';
+      archTier.style.marginTop = featuredCount > 0 ? '40px' : '0';
+    }
+  };
+
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      filterBtns.forEach((b) => {
-        b.classList.remove('active');
-        b.setAttribute('aria-pressed', 'false');
-      });
-      btn.classList.add('active');
-      btn.setAttribute('aria-pressed', 'true');
-
-      const filter = btn.dataset.filter;
-      const updateGrid = (gridEl) => {
-        if (!gridEl) return 0;
-        let visibleCount = 0;
-        gridEl.querySelectorAll('.project-card').forEach((card) => {
-          const match = filter === 'all' || card.dataset.category.split(' ').includes(filter);
-          card.style.display = match ? 'flex' : 'none';
-          if (match) {
-            card.classList.remove('is-entering');
-            void card.offsetWidth;
-            card.classList.add('is-entering');
-            visibleCount++;
-          }
-        });
-        return visibleCount;
-      };
-
-      const featuredCount = updateGrid(featuredGrid);
-      const archCount = updateGrid(archGrid);
-
-      if (featuredGrid) featuredGrid.style.display = featuredCount > 0 ? 'grid' : 'none';
-      if (archTier) {
-        archTier.style.display = archCount > 0 ? 'block' : 'none';
-        archTier.style.marginTop = featuredCount > 0 ? '36px' : '0';
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (typeof document.startViewTransition === 'function' && !reducedMotion) {
+        document.startViewTransition(() => applyDomainFilter(btn));
+      } else {
+        applyDomainFilter(btn);
       }
     });
   });
